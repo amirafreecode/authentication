@@ -1,0 +1,17 @@
+const express = require("express")
+const router = express.Router()
+const authController = require("../controllers/authController")
+const {registerValidation} = require("../validations/authValidation")
+const { loginValidation } = require("../validations/authValidation")
+const { forgotPasswordValidation } = require("../validations/authValidation")
+const { resendVerificationValidation } = require("../validations/authValidation")
+const { protect } = require("../middlewares/authMiddleware")
+
+router.post("/register", registerValidation, authController.register)
+router.get("/verify-email/:token", authController.verifyEmail)
+router.post("/login", loginValidation, authController.login)
+router.post("/forgot-password", forgotPasswordValidation, authController.forgotPassword)
+router.post("/reset-password/:token", authController.resetPassword)
+router.post("/resend-verification", resendVerificationValidation, authController.resendVerification)
+router.post("/logout", protect, authController.logout)
+module.exports = router
